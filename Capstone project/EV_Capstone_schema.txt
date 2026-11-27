@@ -1,0 +1,154 @@
+Tables:
+
+1. Station:
+===========
+
+column            data type              constraint
+station_id	  INT	                 Primary Key
+station_name	  VARCHAR(100)	         NOT NULL
+city	          VARCHAR(50)	         NOT NULL
+address	          VARCHAR(255)	         NOT NULL
+status	          VARCHAR(20)	         NOT NULL
+
+2.Connector Type:
+=================
+
+Column	                Data type	Constraint
+connector_type_id	INT	        Primary Key
+connector_name	        VARCHAR(50)	UNIQUE, NOT NULL
+
+3.Charger:
+==========
+
+Column	           Data type	    Constraint
+charger_id	   INT	            Primary Key
+station_id	   INT	            Foreign Key
+connector_type_id  INT	            Foreign Key
+power_rating	   DECIMAL(6,2)	    NOT NULL
+status	           VARCHAR(20)	    NOT NULL
+
+4.Driver:
+=========
+
+Column	            Data type	        Constraint
+driver_id	    INT	                Primary Key
+driver_name	    VARCHAR(100)	NOT NULL
+email	            VARCHAR(100)	UNIQUE
+phone	            VARCHAR(15)	        UNIQUE
+password	    VARCHAR(255)	NOT NULL
+
+
+5.Vehicle:
+==========
+
+Column	        Data type	Constraint
+vehicle_id	INT	        Primary Key
+driver_id	INT	        Foreign Key
+vehicle_number	VARCHAR(20)	UNIQUE
+vehicle_model	VARCHAR(100)	NOT NULL
+manufacturer	VARCHAR(100)	NULL
+
+
+6.Vehicle_connector:
+====================
+
+Column	          Data type	Constraint
+id                INT           PK
+vehicle_id	  INT	        PK, FK
+connector_type_id INT	        PK, FK
+
+
+7.Wallet:
+=========
+
+Column	          Data type	   Constraint
+wallet_id	  INT	           Primary Key
+driver_id	  INT	           Foreign Key, UNIQUE
+balance	          DECIMAL(10,2)	   DEFAULT 0
+
+
+8.Reservation:
+==============
+
+Column	        Data type	Constraint
+reservation_id	INT	        Primary Key
+driver_id	INT	        Foreign Key
+vehicle_id	INT	        Foreign Key
+charger_id	INT	        Foreign Key
+start_time	TIMESTAMP	NOT NULL
+end_time	TIMESTAMP	NOT NULL
+status	        VARCHAR(20)	NOT NULL
+booking_date	TIMESTAMP	NOT NULL
+
+
+9.Charging_Session:
+
+Column	          Data type	   Constraint
+session_id	  INT	           Primary Key
+reservation_id	  INT	           Foreign Key, UNIQUE
+start_time	  TIMESTAMP	   NOT NULL
+end_time	  TIMESTAMP	   NULL
+energy_delivered  DECIMAL(10,2)	   DEFAULT 0
+status	          VARCHAR(20)	   NOT NULL
+
+10.Invoice:
+===========
+
+Column	        Data type	Constraint
+invoice_id	INT	        Primary Key
+session_id	INT	        Foreign Key, UNIQUE
+energy_consumed	DECIMAL(10,2)	NOT NULL
+rate_per_kwh	DECIMAL(10,2)	NOT NULL
+total_amount	DECIMAL(10,2)	NOT NULL
+invoice_date	TIMESTAMP	NOT NULL
+status	        VARCHAR(20)	NOT NULL
+
+11.Wallet_transaction:
+======================
+
+Column	           Data type	   Constraint
+transaction_id	   INT	           Primary Key
+wallet_id	   INT	           Foreign Key
+invoice_id	   INT	           Foreign Key, NULL allowed
+amount	           DECIMAL(10,2)   NOT NULL
+transaction_type   VARCHAR(20)	   NOT NULL
+transaction_date   TIMESTAMP	   NOT NULL
+
+
+Relationships:
+
+Relationship	                                  Cardinality
+Station -> Charger	                          One-to-Many
+Connector Type -> Charger	                  One-to-Many
+Driver -> Vehicle	                          One-to-Many
+Vehicle -> Connector Type                         Many-to-Many
+Driver -> Wallet	                          One-to-One
+Driver -> Reservation	                          One-to-Many
+Vehicle -> Reservation	                          One-to-Many
+Charger -> Reservation	                          One-to-Many
+Reservation -> Charging Session	                  One-to-One
+Charging Session -> Invoice	                  One-to-One
+Wallet -> Wallet Transaction	                  One-to-Many
+Invoice -> Wallet Transaction	                  One-to-Many
+
+
+User Stories:
+
+Actor 1: Station Operator:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
