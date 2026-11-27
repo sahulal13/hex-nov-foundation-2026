@@ -136,11 +136,21 @@ User Stories:
 
 Actor 1: Station Operator:
 
+As a station operator, I want to add a new charging station with its name, city and address so that drivers can find the station.	
+As a station operator, I want to update station details so that station information remains accurate.	
+As a station operator, I want to deactivate or remove a station so that unavailable stations are no longer offered to drivers.	
+As a station operator, I want to view all stations and search stations by city or name so that I can manage the network efficiently.	
+As a station operator, I want to add chargers to a station with connector type and power rating so that drivers know which chargers are available.	
+As a station operator, I want to update charger details and availability status so that the charging network reflects the actual condition of chargers.
 
 
 
-
-
+As a driver, I want to register an account using my name, email, phone number and password so that I can access the charging network.	
+As a driver, I want to log in using my credentials so that I can securely access my account.	
+As a driver, I want to register my vehicle details so that I can reserve compatible chargers.	
+As a driver, I want to specify the connector types supported by my vehicle so that I can find compatible chargers.
+As a driver, I want to view my registered vehicles so that I can choose a vehicle while making a reservation.	
+As a driver, I want to update or remove my registered vehicle so that my vehicle information remains current.
 
 
 
